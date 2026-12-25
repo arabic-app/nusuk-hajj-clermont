@@ -231,8 +231,9 @@ function cardTemplate(p, index) {
   const noFlight = escapeHtml(formatPrice(p.priceWithoutFlightSar));
   const flight = escapeHtml(formatPrice(p.flightPriceSar));
   const transportNum = Number(p.transportPrice);
-  const transportIncluded = Number.isFinite(transportNum) && transportNum > 0;
-  const transport = escapeHtml(formatPrice(transportIncluded ? transportNum : 0));
+  const hasTransportAmount = Number.isFinite(transportNum) && transportNum > 0;
+  const transportIncluded = p.transportIncluded === true || hasTransportAmount;
+  const transport = escapeHtml(formatPrice(hasTransportAmount ? transportNum : 0));
   const url = escapeHtml(p.packageUrl || '#');
   const id = `pkg-${index}`;
 

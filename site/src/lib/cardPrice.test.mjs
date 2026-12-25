@@ -45,3 +45,14 @@ test('card price shows transport amount when transport is included', () => {
   assert.match(html, /<div class="tooltip-row"><span>Transport bus<\/span><span>164,17 SAR<\/span><\/div>/);
   assert.doesNotMatch(html, /Transport bus non inclus/);
 });
+
+test('card price shows transport included without amount when no transport price is known', () => {
+  const html = cardPriceTemplate({
+    ...base,
+    transport: '0,00',
+    transportIncluded: true,
+  });
+  assert.match(html, /class="price-note price-note-included">Transport bus inclus<\/span>/);
+  assert.match(html, /<div class="tooltip-row"><span>Transport bus<\/span><span>Inclus<\/span><\/div>/);
+  assert.doesNotMatch(html, /Non inclus/);
+});
