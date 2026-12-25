@@ -62,6 +62,7 @@ const state = {
   startCity: '',
   airline: '',
   budget: '',
+  hamdiOnly: false,
   sort: 'price-asc',
   extraOpen: false,
 };
@@ -77,6 +78,7 @@ const els = {
   startCity: document.getElementById('start-filter'),
   airline: document.getElementById('airline-filter'),
   budget: document.getElementById('budget-filter'),
+  hamdiOnly: document.getElementById('hamdi-only'),
   sort: document.getElementById('sort-select'),
   toggleBtn: document.getElementById('toggle-filters-btn'),
   extra: document.getElementById('extra-filters'),
@@ -173,6 +175,7 @@ function getFiltered() {
     if (state.departureCity && p.departureCity !== state.departureCity) return false;
     if (state.startCity && p.startCity !== state.startCity) return false;
     if (state.airline && p.airline !== state.airline) return false;
+    if (state.hamdiOnly && !p.hamdiSelection) return false;
 
     const days = pickDisplayDates(p).days;
     if (Number.isFinite(minDays) && days < minDays) return false;
@@ -332,6 +335,7 @@ function countActiveFilters() {
   if (state.startCity) n++;
   if (state.airline) n++;
   if (state.budget !== '') n++;
+  if (state.hamdiOnly) n++;
   return n;
 }
 
@@ -348,6 +352,7 @@ function updateStateFromInputs() {
   state.startCity = els.startCity.value;
   state.airline = els.airline.value;
   state.budget = els.budget.value;
+  state.hamdiOnly = Boolean(els.hamdiOnly && els.hamdiOnly.checked);
   state.sort = els.sort.value;
 }
 
@@ -360,6 +365,7 @@ function resetFilters() {
   els.startCity.value = '';
   els.airline.value = '';
   els.budget.value = '';
+  if (els.hamdiOnly) els.hamdiOnly.checked = false;
   els.sort.value = 'price-asc';
   updateStateFromInputs();
   syncClearButton();
@@ -442,6 +448,9 @@ function bindEvents() {
       el.addEventListener('change', onChange);
       el.addEventListener('input', onChange);
     });
+  if (els.hamdiOnly) {
+    els.hamdiOnly.addEventListener('change', onChange);
+  }
 
   // Toggle extra filters
   els.toggleBtn.addEventListener('click', () => {
