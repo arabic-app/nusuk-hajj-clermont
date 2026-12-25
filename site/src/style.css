@@ -246,8 +246,8 @@ img, svg {
   left: 50%;
   bottom: 0;
   transform: translate(-50%, 50%);
-  width: 38px;
-  height: 38px;
+  width: 30px;
+  height: 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
