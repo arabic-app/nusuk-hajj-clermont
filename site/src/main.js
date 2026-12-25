@@ -63,6 +63,7 @@ const state = {
   airline: '',
   budget: '',
   bestOnly: false,
+  taybaOnly: false,
   sort: 'price-asc',
   extraOpen: false,
 };
@@ -79,6 +80,7 @@ const els = {
   airline: document.getElementById('airline-filter'),
   budget: document.getElementById('budget-filter'),
   bestOnly: document.getElementById('best-only'),
+  taybaOnly: document.getElementById('tayba-only'),
   sort: document.getElementById('sort-select'),
   toggleBtn: document.getElementById('toggle-filters-btn'),
   extra: document.getElementById('extra-filters'),
@@ -176,6 +178,7 @@ function getFiltered() {
     if (state.startCity && p.startCity !== state.startCity) return false;
     if (state.airline && p.airline !== state.airline) return false;
     if (state.bestOnly && !p.bestSelection) return false;
+    if (state.taybaOnly && !p.taybaPackage) return false;
 
     const days = pickDisplayDates(p).days;
     if (Number.isFinite(minDays) && days < minDays) return false;
@@ -332,6 +335,7 @@ function countActiveFilters() {
   if (state.airline) n++;
   if (state.budget !== '') n++;
   if (state.bestOnly) n++;
+  if (state.taybaOnly) n++;
   return n;
 }
 
@@ -349,6 +353,7 @@ function updateStateFromInputs() {
   state.airline = els.airline.value;
   state.budget = els.budget.value;
   state.bestOnly = Boolean(els.bestOnly && els.bestOnly.checked);
+  state.taybaOnly = Boolean(els.taybaOnly && els.taybaOnly.checked);
   state.sort = els.sort.value;
 }
 
@@ -362,6 +367,7 @@ function resetFilters() {
   els.airline.value = '';
   els.budget.value = '';
   if (els.bestOnly) els.bestOnly.checked = false;
+  if (els.taybaOnly) els.taybaOnly.checked = false;
   els.sort.value = 'price-asc';
   updateStateFromInputs();
   syncClearButton();
@@ -446,6 +452,9 @@ function bindEvents() {
     });
   if (els.bestOnly) {
     els.bestOnly.addEventListener('change', onChange);
+  }
+  if (els.taybaOnly) {
+    els.taybaOnly.addEventListener('change', onChange);
   }
 
   // Toggle extra filters

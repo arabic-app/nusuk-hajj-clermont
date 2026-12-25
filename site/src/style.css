@@ -396,6 +396,10 @@ img, svg {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px dashed var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
 }
 
 /* Clear search button */
