@@ -79,8 +79,6 @@ const els = {
   budget: document.getElementById('budget-filter'),
   sort: document.getElementById('sort-select'),
   toggleBtn: document.getElementById('toggle-filters-btn'),
-  toggleIcon: document.getElementById('toggle-icon'),
-  toggleLabel: document.getElementById('toggle-label'),
   extra: document.getElementById('extra-filters'),
   resetBtn: document.getElementById('reset-btn'),
   emptyResetBtn: document.getElementById('empty-reset-btn'),
@@ -129,6 +127,11 @@ function initFilters() {
   const airlines = uniqueSorted(packages.map(p => p.airline));
 
   populateSelect(els.district, districts, 'Tous les quartiers');
+  const combinedDistrict = document.createElement('option');
+  combinedDistrict.value = '__AJYAD_IBRAHIM__';
+  combinedDistrict.textContent = 'Ajyad + Ibrahim';
+  els.district.insertBefore(combinedDistrict, els.district.options[1] || null);
+
   populateSelect(els.departureCity, cities, 'Toutes les villes');
   populateSelect(els.airline, airlines, 'Toutes les compagnies');
 
@@ -159,7 +162,14 @@ function getFiltered() {
       ].map(normalize).join(' ');
       if (!hay.includes(q)) return false;
     }
-    if (state.district && p.district !== state.district) return false;
+    if (state.district) {
+      if (state.district === '__AJYAD_IBRAHIM__') {
+        const district = String(p.district || '');
+        if (!district.startsWith('Ajyad') && !district.startsWith('Ibrahim')) return false;
+      } else if (p.district !== state.district) {
+        return false;
+      }
+    }
     if (state.departureCity && p.departureCity !== state.departureCity) return false;
     if (state.startCity && p.startCity !== state.startCity) return false;
     if (state.airline && p.airline !== state.airline) return false;
@@ -438,8 +448,9 @@ function bindEvents() {
     state.extraOpen = !state.extraOpen;
     els.extra.classList.toggle('is-open', state.extraOpen);
     els.toggleBtn.setAttribute('aria-expanded', String(state.extraOpen));
-    els.toggleIcon.textContent = state.extraOpen ? '−' : '+';
-    els.toggleLabel.textContent = state.extraOpen ? 'Moins de filtres' : 'Plus de filtres';
+    els.toggleBtn.classList.toggle('is-open', state.extraOpen);
+    els.toggleBtn.title = state.extraOpen ? 'Masquer les filtres' : 'Afficher plus de filtres';
+    els.toggleBtn.setAttribute('aria-label', state.extraOpen ? 'Masquer les filtres' : 'Afficher plus de filtres');
   });
 
   // Reset
