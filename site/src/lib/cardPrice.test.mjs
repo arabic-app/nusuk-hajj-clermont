@@ -14,8 +14,16 @@ const base = {
 
 test('card price shows a note that bus transport is not included when transportPrice is 0', () => {
   const html = cardPriceTemplate(base);
-  assert.match(html, /class="price-note">Transport bus non inclus<\/span>/);
-  assert.match(html, /<div class="tooltip-row"><span>Transport bus<\/span><span>Non inclus<\/span><\/div>/);
+  assert.match(html, /class="price-note">Transport bus non inclus \(≈ 200 SAR\)<\/span>/);
+  assert.match(
+    html,
+    /<div class="tooltip-row"><span>Transport bus<\/span><span>Non inclus \(≈ 200 SAR\)<\/span><\/div>/,
+  );
+});
+
+test('card price states that the price is for a quadruple room', () => {
+  const html = cardPriceTemplate(base);
+  assert.match(html, /class="price-label">Prix total \(chambre quadruple\)<\/span>/);
 });
 
 test('price tooltip lists bus transport as not included before total', () => {

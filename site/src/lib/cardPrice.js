@@ -1,7 +1,9 @@
 export function cardPriceTemplate({ id, total, noFlight, flight, transport, transportIncluded, infoIcon }) {
-  const transportValue = transportIncluded ? `${transport} SAR` : 'Non inclus';
+  const transportValue = transportIncluded ? `${transport} SAR` : 'Non inclus (≈ 200 SAR)';
   const noteClass = transportIncluded ? 'price-note price-note-included' : 'price-note';
-  const noteText = transportIncluded ? `Transport bus inclus (${transport} SAR)` : 'Transport bus non inclus';
+  const noteText = transportIncluded
+    ? `Transport bus inclus (${transport} SAR)`
+    : 'Transport bus non inclus (≈ 200 SAR)';
 
   return `
       <div>
@@ -21,7 +23,7 @@ export function cardPriceTemplate({ id, total, noFlight, flight, transport, tran
             </div>
           </div>
         </div>
-        <span class="price-label">Prix total</span>
+        <span class="price-label">Prix total (chambre quadruple)</span>
         <span class="${noteClass}">${noteText}</span>
       </div>`;
 }
