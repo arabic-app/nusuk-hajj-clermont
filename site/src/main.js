@@ -1,6 +1,7 @@
 import './style.css';
 import data from './data/packages.json';
 import { pickDisplayDates } from './lib/flightDates.js';
+import { cardPriceTemplate } from './lib/cardPrice.js';
 
 const packages = data.rows || [];
 
@@ -213,6 +214,9 @@ function cardTemplate(p, index) {
   const total = escapeHtml(formatPrice(p.totalPriceSar));
   const noFlight = escapeHtml(formatPrice(p.priceWithoutFlightSar));
   const flight = escapeHtml(formatPrice(p.flightPriceSar));
+  const transportNum = Number(p.transportPrice);
+  const transportIncluded = Number.isFinite(transportNum) && transportNum > 0;
+  const transport = escapeHtml(formatPrice(transportIncluded ? transportNum : 0));
   const url = escapeHtml(p.packageUrl || '#');
   const id = `pkg-${index}`;
 
@@ -263,24 +267,7 @@ function cardTemplate(p, index) {
     </div>
 
     <div class="card-price-row">
-      <div>
-        <div class="price-block">
-          <span class="price-value">${total}</span>
-          <span class="price-currency">SAR</span>
-          <div class="price-info-wrap">
-            <button class="info-btn" type="button" aria-label="Détail du prix" aria-expanded="false" aria-controls="${id}-tooltip" data-tooltip-btn="${id}">
-              ${icons.info}
-            </button>
-            <div class="price-tooltip" id="${id}-tooltip" role="dialog" aria-label="Détail du prix">
-              <p class="tooltip-title">Détail du prix</p>
-              <div class="tooltip-row"><span>Prix sans vol</span><span>${noFlight} SAR</span></div>
-              <div class="tooltip-row"><span>Prix vol</span><span>${flight} SAR</span></div>
-              <div class="tooltip-row total"><span>Total</span><span>${total} SAR</span></div>
-            </div>
-          </div>
-        </div>
-        <span class="price-label">Prix total (package + vol)</span>
-      </div>
+      ${cardPriceTemplate({ id, total, noFlight, flight, transport, transportIncluded, infoIcon: icons.info })}
     </div>
 
     <div class="card-footer">

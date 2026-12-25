@@ -128,3 +128,29 @@ test('sync leaves flight dates null when no flight option matches price and city
   assert.equal(synced.flightDepartureDate, null);
   assert.equal(synced.flightReturnDate, null);
 });
+
+test('sync computes transportPrice as total minus (package without flight + flight)', () => {
+  const row = makeRow({
+    totalPriceSar: '34 902,97',
+    priceWithoutFlightSar: '29 000,00',
+    flightPriceSar: '5 738,80',
+  });
+  const pkg = makePkg('uuid-4', 'Dur Al Haram Standard', [makeVol()]);
+
+  const synced = runSync([row], [pkg]).rows[0];
+
+  assert.equal(synced.transportPrice, 164.17);
+});
+
+test('sync sets transportPrice to 0 when total equals package plus flight', () => {
+  const row = makeRow({
+    totalPriceSar: '32 738,80',
+    priceWithoutFlightSar: '27 000,00',
+    flightPriceSar: '5 738,80',
+  });
+  const pkg = makePkg('uuid-5', 'Dur Al Haram Standard', [makeVol()]);
+
+  const synced = runSync([row], [pkg]).rows[0];
+
+  assert.equal(synced.transportPrice, 0);
+});

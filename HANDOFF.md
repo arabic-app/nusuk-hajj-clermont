@@ -73,6 +73,7 @@ node scripts/sync-data.mjs --selection ../hajj_2027_selection.json --full ../nus
 - `packageUrl` format : `https://hajj.nusuk.sa/sp/package/summary/{uuid}` (endpoint summary Nusuk ; nécessite une session Nusuk pour l’ouvrir).
 - Le matching nom → UUID est actuellement **55/55** sans ambiguïté.
 - Les prix dans la sélection sont des chaînes formatées FR (espaces fines, virgule décimale). Le front parse ces valeurs pour le tri/filtre budget.
+- `transportPrice` (dans `site/src/data/packages.json`, calculé par `sync-data`) = `totalPriceSar - (priceWithoutFlightSar + flightPriceSar)`. Si > 0, le transport bus est inclus dans le total (affiché comme « Transport bus inclus (montant) ») ; si = 0, affiché comme « Transport bus non inclus ». Actuellement seule `Premium Supreme 200` a un écart (164,17 SAR).
 - Certaines lignes partagent le même `packageName` sur des villes/dates différentes (même packageUuid, options de vol différentes) — c’est attendu.
 
 ## Prix du transport (`transportationPrice`) — état au 25/12/2026

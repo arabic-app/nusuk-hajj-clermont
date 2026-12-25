@@ -602,6 +602,16 @@ input[type="number"] {
   display: block;
   margin-top: 2px;
 }
+.price-note {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9A6B1F;
+  display: block;
+  margin-top: 2px;
+}
+.price-note.price-note-included {
+  color: #3F7A5A;
+}
 
 /* Info tooltip */
 .price-info-wrap {

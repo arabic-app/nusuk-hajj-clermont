@@ -111,6 +111,16 @@ function main() {
     const next = { ...row };
     next.flightDepartureDate = null;
     next.flightReturnDate = null;
+
+    const total = parsePrice(row.totalPriceSar);
+    const noFlight = parsePrice(row.priceWithoutFlightSar);
+    const flight = parsePrice(row.flightPriceSar);
+    const transportDiff =
+      Number.isFinite(total) && Number.isFinite(noFlight) && Number.isFinite(flight)
+        ? Math.round((total - noFlight - flight) * 100) / 100
+        : 0;
+    next.transportPrice = Object.is(transportDiff, -0) ? 0 : transportDiff;
+
     if (pkg) {
       matched += 1;
       next.packageUuid = pkg.uuid;
