@@ -1,7 +1,9 @@
-export function formatDateFr(iso) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
-  if (!m) return String(iso ?? '');
-  return `${m[3]}/${m[2]}/${m[1]}`;
+function shortDateFr(value) {
+  const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value || ''));
+  if (iso) return `${iso[3]}/${iso[2]}`;
+  const fr = /^(\d{2})\/(\d{2})\/\d{4}$/.exec(String(value || '').trim());
+  if (fr) return `${fr[1]}/${fr[2]}`;
+  return String(value ?? '');
 }
 
 function isoToUtcMs(iso) {
@@ -17,11 +19,12 @@ function parseDays(value) {
 
 export function pickDisplayDates(row) {
   const hasFlightDates = Boolean(row.flightDepartureDate && row.flightReturnDate);
-  const depDate = hasFlightDates ? formatDateFr(row.flightDepartureDate) : row.departureDate;
-  const retDate = hasFlightDates ? formatDateFr(row.flightReturnDate) : row.returnDate;
+  const depDate = shortDateFr(hasFlightDates ? row.flightDepartureDate : row.departureDate);
+  const retDate = shortDateFr(hasFlightDates ? row.flightReturnDate : row.returnDate);
   let days = hasFlightDates
     ? Math.round((isoToUtcMs(row.flightReturnDate) - isoToUtcMs(row.flightDepartureDate)) / 86400000)
     : NaN;
   if (!Number.isFinite(days)) days = parseDays(row.days);
   return { depDate, retDate, days };
 }
+
