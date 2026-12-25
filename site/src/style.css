@@ -392,6 +392,11 @@ img, svg {
 .check-filter-label {
   line-height: 1.3;
 }
+.filters-bottom {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-light);
+}
 
 /* Clear search button */
 .clear-btn {
@@ -702,7 +707,8 @@ input[type="number"] {
 .price-tooltip {
   position: absolute;
   bottom: calc(100% + 10px);
-  right: -8px;
+  left: -8px;
+  right: auto;
   width: 260px;
   background: #FFFFFF;
   border: 1px solid var(--border);
@@ -719,7 +725,8 @@ input[type="number"] {
   content: '';
   position: absolute;
   top: 100%;
-  right: 14px;
+  left: 14px;
+  right: auto;
   width: 10px;
   height: 10px;
   background: #fff;
@@ -973,19 +980,32 @@ input[type="number"] {
     gap: 16px;
   }
   .card-footer {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 6px;
   }
   .card-btn {
-    flex: 1;
+    flex: 1 1 0;
+    padding: 0 6px;
+    font-size: 11px;
+    gap: 4px;
+    min-width: 0;
+  }
+  .card-btn .btn-icon svg {
+    width: 14px;
+    height: 14px;
   }
   .card-btn-primary {
     margin-left: 0;
-    flex-basis: 100%;
-    order: 3;
+    flex: 1 1 0;
   }
   .price-tooltip {
-    right: -60px;
-    width: 240px;
+    left: -8px;
+    right: auto;
+    width: min(260px, calc(100vw - 64px));
+  }
+  .price-tooltip::after {
+    left: 14px;
+    right: auto;
   }
 }
 

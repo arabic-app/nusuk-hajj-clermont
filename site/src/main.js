@@ -62,7 +62,7 @@ const state = {
   startCity: '',
   airline: '',
   budget: '',
-  hamdiOnly: false,
+  bestOnly: false,
   sort: 'price-asc',
   extraOpen: false,
 };
@@ -78,7 +78,7 @@ const els = {
   startCity: document.getElementById('start-filter'),
   airline: document.getElementById('airline-filter'),
   budget: document.getElementById('budget-filter'),
-  hamdiOnly: document.getElementById('hamdi-only'),
+  bestOnly: document.getElementById('best-only'),
   sort: document.getElementById('sort-select'),
   toggleBtn: document.getElementById('toggle-filters-btn'),
   extra: document.getElementById('extra-filters'),
@@ -175,7 +175,7 @@ function getFiltered() {
     if (state.departureCity && p.departureCity !== state.departureCity) return false;
     if (state.startCity && p.startCity !== state.startCity) return false;
     if (state.airline && p.airline !== state.airline) return false;
-    if (state.hamdiOnly && !p.hamdiSelection) return false;
+    if (state.bestOnly && !p.bestSelection) return false;
 
     const days = pickDisplayDates(p).days;
     if (Number.isFinite(minDays) && days < minDays) return false;
@@ -265,17 +265,13 @@ function cardTemplate(p, index) {
       </div>
       <div class="info-row info-row-split">
         <span class="info-inline">
-          <span class="info-icon" title="Ville de départ">${icons.plane}</span>
-          <span class="info-text">${depCity}</span>
+          <span class="info-icon" title="Ville de départ (compagnie)">${icons.plane}</span>
+          <span class="info-text">${depCity} (${airline})</span>
         </span>
         <span class="info-inline">
-          <span class="info-icon" title="Compagnie aérienne">${icons.airline}</span>
-          <span class="info-text">${airline}</span>
+          <span class="info-icon" title="Ville de début">${icons.start}</span>
+          <span class="info-text">${startCity}</span>
         </span>
-      </div>
-      <div class="info-row">
-        <span class="info-icon" title="Ville de début">${icons.start}</span>
-        <span class="info-text">${startCity}</span>
       </div>
     </div>
 
@@ -335,7 +331,7 @@ function countActiveFilters() {
   if (state.startCity) n++;
   if (state.airline) n++;
   if (state.budget !== '') n++;
-  if (state.hamdiOnly) n++;
+  if (state.bestOnly) n++;
   return n;
 }
 
@@ -352,7 +348,7 @@ function updateStateFromInputs() {
   state.startCity = els.startCity.value;
   state.airline = els.airline.value;
   state.budget = els.budget.value;
-  state.hamdiOnly = Boolean(els.hamdiOnly && els.hamdiOnly.checked);
+  state.bestOnly = Boolean(els.bestOnly && els.bestOnly.checked);
   state.sort = els.sort.value;
 }
 
@@ -365,7 +361,7 @@ function resetFilters() {
   els.startCity.value = '';
   els.airline.value = '';
   els.budget.value = '';
-  if (els.hamdiOnly) els.hamdiOnly.checked = false;
+  if (els.bestOnly) els.bestOnly.checked = false;
   els.sort.value = 'price-asc';
   updateStateFromInputs();
   syncClearButton();
@@ -448,8 +444,8 @@ function bindEvents() {
       el.addEventListener('change', onChange);
       el.addEventListener('input', onChange);
     });
-  if (els.hamdiOnly) {
-    els.hamdiOnly.addEventListener('change', onChange);
+  if (els.bestOnly) {
+    els.bestOnly.addEventListener('change', onChange);
   }
 
   // Toggle extra filters
