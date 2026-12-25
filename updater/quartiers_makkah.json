@@ -1,0 +1,280 @@
+{
+  "_comment": "Quartier Makkah (parmi Ajyad, Ibrahim Al Khalil, Haram, Azizia) pour chaque hôtel Makkah présent sur hajj.nusuk.sa. Le site n'expose pas de champ quartier structuré : la valeur est déduite du nom, de la description de l'hôtel et des descriptions de forfaits (champ 'base'). Les clés sont les noms normalisés (minuscules, espaces réduits).",
+  "hotels": {
+    "abraj sarah company for investment alaqari funduq makkah suwis util": {
+      "nom": "abraj sarah Company For investment alaqari funduq makkah suwis util",
+      "quartier": "Ajyad",
+      "base": "Swissotel Makkah, Clock Towers Complex, entrée directe par Ajyad Street"
+    },
+    "jabal omar hilton": {
+      "nom": "Jabal Omar Hilton",
+      "quartier": "Haram",
+      "base": "Jabal Omar District, en face d'Al-Masjid Al-Haram"
+    },
+    "swissotel al maqam makkah": {
+      "nom": "Swissotel Al Maqam Makkah",
+      "quartier": "Ajyad",
+      "base": "Clock Towers Complex (Abraj Al Bait), côté Ajyad"
+    },
+    "zamzam pullman makkah hotel": {
+      "nom": "ZAMZAM Pullman MAKKAH Hotel",
+      "quartier": "Ajyad",
+      "base": "Abraj Al Bait Clock Towers, côté Ajyad"
+    },
+    "jabal omar hyatt regency hotel": {
+      "nom": "Jabal Omar Hyatt Regency Hotel",
+      "quartier": "Haram",
+      "base": "Première ligne de Jabal Omar, en face de King Fahd Gate"
+    },
+    "lamar ajyad hotels": {
+      "nom": "Lamar Ajyad Hotels",
+      "quartier": "Ajyad",
+      "base": "Quartier d'Ajyad (à ~2 km d'Al-Masjid Al-Haram)"
+    },
+    "snood al rayyan hotel services": {
+      "nom": "Snood Al Rayyan Hotel Services",
+      "quartier": "Ajyad",
+      "base": "Ajyad - Riya Bakhsh"
+    },
+    "makarem ajyad makkah hotel": {
+      "nom": "Makarem Ajyad Makkah Hotel",
+      "quartier": "Ajyad",
+      "base": "Quartier d'Ajyad, à ~200 m de la Mosquée sainte"
+    },
+    "worth elite hotel": {
+      "nom": "Worth Elite Hotel",
+      "quartier": "Ajyad",
+      "base": "Quartier d'Ajyad, à courte distance de la Grande Mosquée"
+    },
+    "hotel holiday inn": {
+      "nom": "Hotel Holiday Inn",
+      "quartier": "Azizia",
+      "base": "Al-Aziziyah (Holiday Inn - Makkah Al Aziziah)"
+    },
+    "mercure makkah aziziah": {
+      "nom": "Mercure Makkah Aziziah",
+      "quartier": "Azizia",
+      "base": "Azizia, à 5,1 km du Jamarat Bridge"
+    },
+    "afra hotel": {
+      "nom": "Afra Hotel",
+      "quartier": "Azizia",
+      "base": "Al-Aziziyah, à 2,3 km de Mina et ~6 km du Haram"
+    },
+    "osturat emaar hotel": {
+      "nom": "Osturat Emaar Hotel",
+      "quartier": "Azizia",
+      "base": "Al-Aziziyah (hôtel Emaar Legend, 2 étoiles)"
+    },
+    "alwataniya hotel": {
+      "nom": "ALWATANIYA HOTEL",
+      "quartier": "Azizia",
+      "base": "Quartier Aziziyyah"
+    },
+    "alhindibaa": {
+      "nom": "ALHINDIBAA",
+      "quartier": "Azizia",
+      "base": "Al-Aziziyah Al Janubiyah, sur Taif Road, à 3 km du Haram"
+    },
+    "al humaidan hotel": {
+      "nom": "Al Humaidan Hotel",
+      "quartier": "Azizia",
+      "base": "Secteur Al-Aziziyah, à proximité de Mina"
+    },
+    "anjum hotel": {
+      "nom": "Anjum Hotel",
+      "quartier": "Haram",
+      "base": "Donne sur les cours de la Mosquée sainte (Al-Masjid Al-Haram)"
+    },
+    "jabal omar marriott hotel": {
+      "nom": "Jabal Omar Marriott Hotel",
+      "quartier": "Haram",
+      "base": "Complexe Jabal Omar, vue sur le Haram"
+    },
+    "al kiswah towers hotel": {
+      "nom": "Al Kiswah Towers Hotel",
+      "quartier": "Haram",
+      "base": "À 15 minutes à pied de King Abdullah Gate et d'Al-Masjid Al-Haram"
+    },
+    "makkah clock royal tower a fairmont hotel": {
+      "nom": "Makkah Clock Royal Tower A Fairmont Hotel",
+      "quartier": "Ajyad",
+      "base": "Clock Towers (Abraj Al Bait), à quelques pas d'Al-Masjid Al-Haram"
+    },
+    "emaar al noor hotel": {
+      "nom": "Emaar Al Noor Hotel",
+      "quartier": "Azizia",
+      "base": "Hôtel périphérique à ~4 km du Haram avec navette gratuite (quartier non précisé sur le site ; rattaché au secteur Azizia)"
+    },
+    "doubletree by hilton jabal omar makkah": {
+      "nom": "Doubletree By Hilton Jabal Omar Makkah",
+      "quartier": "Haram",
+      "base": "Complexe Jabal Omar, au cœur de La Mecque centrale"
+    },
+    "jabal omar hilton suites makkah": {
+      "nom": "Jabal Omar Hilton Suites Makkah",
+      "quartier": "Haram",
+      "base": "Face aux portes King Fahd et King Abdullah du Haram, central"
+    },
+    "elhijra view 1 hotel": {
+      "nom": "ELHIJRA VIEW 1 HOTEL",
+      "quartier": "Haram",
+      "base": "Quartier Al-Misfalah (Mathar AlArab Hotel), à ~2 km du Haram"
+    },
+    "tilal hotel company": {
+      "nom": "Tilal Hotel Company",
+      "quartier": "Ajyad",
+      "base": "Secteur Jabal Al-Kaaba (Tilal Jabal Al Kaaba), à quelques pas d'Al-Masjid Al-Haram"
+    },
+    "makarem um al qura": {
+      "nom": "Makarem Um Al Qura",
+      "quartier": "Ajyad",
+      "base": "Site officiel Makarem : \"Makkah - Street Ajyad General, located five minutes by bus from the Holy Mosque in Makkah\" (https://makaremhotels.com/en/hotels/makarem-umm-al-qura-makkah)."
+    },
+    "dar altawhid intercontinental makkah": {
+      "nom": "Dar AlTawhid Intercontinental Makkah",
+      "quartier": "Haram",
+      "base": "À quelques pas d'Al-Masjid Al-Haram"
+    },
+    "elhijra view 2 hotel": {
+      "nom": "ELHIJRA VIEW 2 HOTEL",
+      "quartier": "Haram",
+      "base": "Quartier Al-Misfalah (Mathar AlArab Hotel), à moins de 2 km du Haram"
+    },
+    "casablanca hotel": {
+      "nom": "casablanca hotel",
+      "quartier": "Azizia",
+      "base": "Hôtel périphérique à ~4 km du Haram (Zone M), associé à Makarem Ajyad dans les forfaits shifting"
+    },
+    "m hotel makkah by millennium": {
+      "nom": "M Hotel Makkah by Millennium",
+      "quartier": "Ibrahim Al Khalil",
+      "base": "Situé sur Ibrahim Al Khalil Street"
+    },
+    "elaf al sagryah hotel": {
+      "nom": "ELAF AL SAGRYAH HOTEL",
+      "quartier": "Azizia",
+      "base": "Hôtel périphérique (Zone M) des forfaits shifting avec hôtel central ; quartier non précisé sur le site"
+    },
+    "al mozn al motaliqah hotel": {
+      "nom": "Al Mozn Al Motaliqah Hotel",
+      "quartier": "Azizia",
+      "base": "À proximité de la mosquée Fakieh, de Makkah Mall et de Mina"
+    },
+    "voco makkah maad international": {
+      "nom": "VOCO MAKKAH MAAD INTERNATIONAL",
+      "quartier": "Ibrahim Al Khalil",
+      "base": "Sur Ibrahim Al Khalil Street, quartier Al-Masfala, à ~1,3 km du Haram"
+    },
+    "novotel thakher hotel": {
+      "nom": "Novotel thakher Hotel",
+      "quartier": "Haram",
+      "base": "Quartier Al-Andalus (périphérie nord, ~2,8 km du Haram) ; navette 24h/24 vers le Haram"
+    },
+    "rowad al manasik hotel": {
+      "nom": "Rowad Al Manasik Hotel",
+      "quartier": "Azizia",
+      "base": "Quartier Al-Rawdah (nord-est, côté Azizia), Prince Majed Bin Abdulaziz Street"
+    },
+    "razana al rawda hotel": {
+      "nom": "RAZANA AL RAWDA HOTEL",
+      "quartier": "Azizia",
+      "base": "À 1 km du Jamarat, à Mina"
+    },
+    "makkah hotel and towers": {
+      "nom": "Makkah Hotel and Towers",
+      "quartier": "Haram",
+      "base": "Aux abords immédiats d'Al-Masjid Al-Haram (Makkah Towers)"
+    },
+    "violet 3 hotel": {
+      "nom": "Violet 3 Hotel",
+      "quartier": "Azizia",
+      "base": "Quartier Al-Maabda (nord-est), navette gratuite vers le Haram"
+    },
+    "al jaber towers hotel operations company": {
+      "nom": "Al Jaber Towers Hotel Operations Company",
+      "quartier": "Azizia",
+      "base": "North Aziziyah, à proximité des lieux saints (Al-Hamrat, Mina)"
+    },
+    "emaar al rawda 2": {
+      "nom": "EMAAR AL RAWDA 2",
+      "quartier": "Azizia",
+      "base": "Quartier Al-Rawdah (nord-est, côté Azizia)"
+    },
+    "sheraton makkah company is a single person company": {
+      "nom": "Sheraton Makkah Company is a Single Person Company",
+      "quartier": "Ajyad",
+      "base": "Sheraton Makkah Jabal Al Kaaba, à ~570 m du Haram par passerelle piétonne"
+    },
+    "rayhan almashaer hotel": {
+      "nom": "Rayhan AlMashaer Hotel",
+      "quartier": "Ajyad",
+      "base": "Ajyad Street, au sud du Haram"
+    },
+    "four points by sheraton": {
+      "nom": "Four Points by Sheraton",
+      "quartier": "Ibrahim Al Khalil",
+      "base": "Four Points Makkah Ibrahim Al Khalil, sur Ibrahim Al Khalil Street"
+    },
+    "park elite hotels": {
+      "nom": "Park Elite Hotels",
+      "quartier": "Azizia",
+      "base": "Résidence Park Elite à Aziziyah, près du Jamarat"
+    },
+    "barket alyaqeen hotel": {
+      "nom": "BARKET ALYAQEEN HOTEL",
+      "quartier": "Azizia",
+      "base": "Secteur est du Haram (~2,5 km, côté Azizia/Rawdah), à proximité des marchés et des lieux saints"
+    },
+    "emaar legend hotel": {
+      "nom": "Emaar Legend Hotel",
+      "quartier": "Azizia",
+      "base": "Al-Aziziyah (description de l'hôtel), à ~6,9 km du Haram avec navette gratuite"
+    },
+    "park plaza hotel": {
+      "nom": "Park Plaza Hotel",
+      "quartier": "Azizia",
+      "base": "Hôtel périphérique (Zone M) des forfaits shifting avec hôtel central ; quartier non précisé sur le site"
+    },
+    "ibis styles hotel makkah": {
+      "nom": "ibis Styles Hotel Makkah",
+      "quartier": "Azizia",
+      "base": "Quartier Al-Rawdah (nord-est), à 3,5 km du Jamarat et 5,8 km du Haram"
+    },
+    "safwat altalayie company": {
+      "nom": "safwat altalayie company",
+      "quartier": "Azizia",
+      "base": "Safwat AlTalai Hotel, quartier Al-Shisha (nord-est)"
+    },
+    "barak in dhakhr alsharqi hotel": {
+      "nom": "barak in dhakhr alsharqi Hotel",
+      "quartier": "Azizia",
+      "base": "Park Inn Dhaher Al Sharqi, à ~1,5 km du Haram (Zone C, côté est)"
+    },
+    "biak otel alrawda": {
+      "nom": "Biak Otel Alrawda",
+      "quartier": "Azizia",
+      "base": "Quartier Al-Rawdah (nord-est), à ~4 km du Haram"
+    },
+    "emaar elite hotel": {
+      "nom": "Emaar Elite Hotel",
+      "quartier": "Ajyad",
+      "base": "Riya Bakhsh (secteur Ajyad), navette gratuite vers le Haram"
+    },
+    "manazel alkhair hotel": {
+      "nom": "Manazel AlKhair Hotel",
+      "quartier": "Azizia",
+      "base": "Quartier Al-Rawdah (nord-est), Prince Majid bin Abdulaziz Street"
+    },
+    "rawabi mina hotel": {
+      "nom": "RAWABI MINA HOTEL",
+      "quartier": "Azizia",
+      "base": "À distance de marche du complexe du Jamarat, à Mina"
+    },
+    "dar almaqam hotel": {
+      "nom": "Dar Almaqam Hotel",
+      "quartier": "Azizia",
+      "base": "Quartier Al-Shisha / Al-Rawdah (nord-est, côté Azizia), avant les tunnels menant au Haram"
+    }
+  }
+}
