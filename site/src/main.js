@@ -63,10 +63,31 @@ const state = {
   airline: '',
   budget: '',
   bestOnly: false,
+  finalOnly: false,
+  favOnly: false,
   taybaOnly: false,
   sort: 'price-asc',
   extraOpen: false,
 };
+
+const FAV_KEY = 'nusuk_favorites_v1';
+function loadFavs() {
+  try {
+    const raw = localStorage.getItem(FAV_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch {
+    return new Set();
+  }
+}
+function saveFavs(set) {
+  localStorage.setItem(FAV_KEY, JSON.stringify([...set]));
+}
+function favKey(p) {
+  return [p.packageUuid || p.packageUrl || p.packageName, p.departureCity, p.departureDate, p.airline, p.sheet].join('|');
+}
+const favs = loadFavs();
+let pendingFav = null;
 
 /* -------------------- Elements -------------------- */
 const els = {
@@ -80,6 +101,8 @@ const els = {
   airline: document.getElementById('airline-filter'),
   budget: document.getElementById('budget-filter'),
   bestOnly: document.getElementById('best-only'),
+  finalOnly: document.getElementById('final-only'),
+  favOnly: document.getElementById('fav-only'),
   taybaOnly: document.getElementById('tayba-only'),
   sort: document.getElementById('sort-select'),
   toggleBtn: document.getElementById('toggle-filters-btn'),
@@ -91,6 +114,11 @@ const els = {
   resultsCount: document.getElementById('results-count'),
   resultsLabel: document.getElementById('results-label'),
   activeFiltersHint: document.getElementById('active-filters-hint'),
+  favModal: document.getElementById('fav-modal'),
+  favModalTitle: document.getElementById('fav-modal-title'),
+  favModalText: document.getElementById('fav-modal-text'),
+  favModalCancel: document.getElementById('fav-modal-cancel'),
+  favModalConfirm: document.getElementById('fav-modal-confirm'),
 };
 
 /* -------------------- Icons (inline SVG) -------------------- */
@@ -107,6 +135,8 @@ const icons = {
   link: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3.54-3.54a5 5 0 0 0-7.07-7.07l-2.03 2.02" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.07 0l-3.54 3.54a5 5 0 1 0 7.07 7.07l2.02-2.02" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
   external: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M10 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   check: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.7-4.35-9.33-7.02C.52 11.83.86 8.2 2.9 5.96 4.2 4.53 5.98 3.75 7.86 3.9c1.57.13 3.02.88 4.14 2.1 1.12-1.22 2.57-1.97 4.14-2.1 1.88-.15 3.66.63 4.96 2.06 2.04 2.24 2.38 5.87.23 8.02C18.7 16.65 12 21 12 21Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
+  heartFilled: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.7-4.35-9.33-7.02C.52 11.83.86 8.2 2.9 5.96 4.2 4.53 5.98 3.75 7.86 3.9c1.57.13 3.02.88 4.14 2.1 1.12-1.22 2.57-1.97 4.14-2.1 1.88-.15 3.66.63 4.96 2.06 2.04 2.24 2.38 5.87.23 8.02C18.7 16.65 12 21 12 21Z"/></svg>`,
 };
 
 /* -------------------- Populate filters -------------------- */
@@ -178,6 +208,8 @@ function getFiltered() {
     if (state.startCity && p.startCity !== state.startCity) return false;
     if (state.airline && p.airline !== state.airline) return false;
     if (state.bestOnly && !p.bestSelection) return false;
+    if (state.finalOnly && !p.finalSelection) return false;
+    if (state.favOnly && !favs.has(favKey(p))) return false;
     if (state.taybaOnly && !p.taybaPackage) return false;
 
     const days = pickDisplayDates(p).days;
@@ -237,6 +269,9 @@ function cardTemplate(p, index) {
   const url = escapeHtml(p.packageUrl || '#');
   const id = `pkg-${index}`;
 
+  const key = favKey(p);
+  const isFav = favs.has(key);
+
   return `
   <article class="package-card" data-url="${url}">
     <div class="card-top">
@@ -244,6 +279,9 @@ function cardTemplate(p, index) {
         <h3 class="card-title">${name}</h3>
         <p class="card-provider" title="${providerFull}">${provider}</p>
       </div>
+      <button class="fav-btn ${isFav ? 'is-fav' : ''}" type="button" data-action="toggle-fav" data-fav-key="${escapeHtml(key)}" data-fav-name="${name}" aria-label="${isFav ? 'Retirer des favoris' : 'Ajouter aux favoris'}" aria-pressed="${isFav ? 'true' : 'false'}" title="${isFav ? 'Retirer des favoris' : 'Ajouter aux favoris'}">
+        ${isFav ? icons.heartFilled : icons.heart}
+      </button>
     </div>
 
     <div class="card-body">
@@ -336,6 +374,8 @@ function countActiveFilters() {
   if (state.airline) n++;
   if (state.budget !== '') n++;
   if (state.bestOnly) n++;
+  if (state.finalOnly) n++;
+  if (state.favOnly) n++;
   if (state.taybaOnly) n++;
   return n;
 }
@@ -354,6 +394,8 @@ function updateStateFromInputs() {
   state.airline = els.airline.value;
   state.budget = els.budget.value;
   state.bestOnly = Boolean(els.bestOnly && els.bestOnly.checked);
+  state.finalOnly = Boolean(els.finalOnly && els.finalOnly.checked);
+  state.favOnly = Boolean(els.favOnly && els.favOnly.checked);
   state.taybaOnly = Boolean(els.taybaOnly && els.taybaOnly.checked);
   state.sort = els.sort.value;
 }
@@ -368,6 +410,8 @@ function resetFilters() {
   els.airline.value = '';
   els.budget.value = '';
   if (els.bestOnly) els.bestOnly.checked = false;
+  if (els.finalOnly) els.finalOnly.checked = false;
+  if (els.favOnly) els.favOnly.checked = false;
   if (els.taybaOnly) els.taybaOnly.checked = false;
   els.sort.value = 'price-asc';
   updateStateFromInputs();
@@ -424,6 +468,20 @@ function closeAllTooltips(exceptId = null) {
   });
 }
 
+function openFavModal({ name, nextFav }) {
+  if (!els.favModal) return;
+  els.favModalTitle.textContent = nextFav ? 'Ajouter aux favoris ?' : 'Retirer des favoris ?';
+  els.favModalText.textContent = nextFav
+    ? `« ${name} » sera enregistré dans vos favoris sur cet appareil.`
+    : `« ${name} » sera retiré de vos favoris sur cet appareil.`;
+  els.favModalConfirm.textContent = nextFav ? 'Ajouter' : 'Retirer';
+  els.favModal.hidden = false;
+}
+function closeFavModal() {
+  if (els.favModal) els.favModal.hidden = true;
+  pendingFav = null;
+}
+
 /* -------------------- Events -------------------- */
 function bindEvents() {
   // Search
@@ -454,6 +512,12 @@ function bindEvents() {
   if (els.bestOnly) {
     els.bestOnly.addEventListener('change', onChange);
   }
+  if (els.finalOnly) {
+    els.finalOnly.addEventListener('change', onChange);
+  }
+  if (els.favOnly) {
+    els.favOnly.addEventListener('change', onChange);
+  }
   if (els.taybaOnly) {
     els.taybaOnly.addEventListener('change', onChange);
   }
@@ -472,8 +536,43 @@ function bindEvents() {
   els.resetBtn.addEventListener('click', resetFilters);
   els.emptyResetBtn.addEventListener('click', resetFilters);
 
+  // Favorites modal
+  if (els.favModalCancel) {
+    els.favModalCancel.addEventListener('click', closeFavModal);
+  }
+  if (els.favModalConfirm) {
+    els.favModalConfirm.addEventListener('click', () => {
+      if (!pendingFav) return closeFavModal();
+      if (pendingFav.nextFav) favs.add(pendingFav.key);
+      else favs.delete(pendingFav.key);
+      saveFavs(favs);
+      closeFavModal();
+      render();
+    });
+  }
+  if (els.favModal) {
+    els.favModal.addEventListener('click', (e) => {
+      if (e.target === els.favModal) closeFavModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && els.favModal && !els.favModal.hidden) closeFavModal();
+  });
+
   // Card actions (delegation)
   els.grid.addEventListener('click', async (e) => {
+    const favBtn = e.target.closest('[data-action="toggle-fav"]');
+    if (favBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const key = favBtn.getAttribute('data-fav-key') || '';
+      const name = favBtn.getAttribute('data-fav-name') || 'Ce forfait';
+      const isFav = favs.has(key);
+      pendingFav = { key, name, nextFav: !isFav };
+      openFavModal(pendingFav);
+      return;
+    }
+
     const tooltipBtn = e.target.closest('[data-tooltip-btn]');
     if (tooltipBtn) {
       e.preventDefault();

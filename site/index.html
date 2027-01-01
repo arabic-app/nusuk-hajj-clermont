@@ -130,6 +130,14 @@
               <span class="check-filter-label">Meilleure sélection</span>
             </label>
             <label class="check-filter">
+              <input id="final-only" class="check-filter-input" type="checkbox" />
+              <span class="check-filter-label">Sélection finale</span>
+            </label>
+            <label class="check-filter">
+              <input id="fav-only" class="check-filter-input" type="checkbox" />
+              <span class="check-filter-label">Favoris</span>
+            </label>
+            <label class="check-filter" hidden>
               <input id="tayba-only" class="check-filter-input" type="checkbox" />
               <span class="check-filter-label">Packs Tayba</span>
             </label>
@@ -182,6 +190,18 @@
         </div>
       </footer>
     </div>
+
+    <div class="modal-overlay" id="fav-modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fav-modal-title">
+        <h3 class="modal-title" id="fav-modal-title">Ajouter aux favoris ?</h3>
+        <p class="modal-text" id="fav-modal-text">Ce forfait sera enregistré dans vos favoris sur cet appareil.</p>
+        <div class="modal-actions">
+          <button type="button" class="card-btn" id="fav-modal-cancel">Annuler</button>
+          <button type="button" class="card-btn card-btn-primary" id="fav-modal-confirm">Confirmer</button>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

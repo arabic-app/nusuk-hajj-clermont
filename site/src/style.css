@@ -381,6 +381,9 @@ img, svg {
   cursor: pointer;
   user-select: none;
 }
+.check-filter[hidden] {
+  display: none !important;
+}
 .check-filter-input {
   width: 16px;
   height: 16px;
@@ -576,6 +579,74 @@ input[type="number"] {
   max-width: 140px;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Favorite heart */
+.fav-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #D7E3DD;
+  background: #fff;
+  color: #8FA39A;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+.fav-btn:hover {
+  color: #D45C7A;
+  border-color: #EBC3CF;
+  background: #FFF7F9;
+}
+.fav-btn.is-fav {
+  color: #E25572;
+  border-color: #F0C9D4;
+  background: #FFF5F7;
+}
+.fav-btn svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+/* Modal */
+.modal-overlay[hidden] { display: none !important; }
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 32, 28, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+.modal {
+  width: min(100%, 420px);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(16,24,20,0.20);
+  padding: 22px;
+}
+.modal-title {
+  font-size: 18px;
+  color: #1D2B27;
+  margin-bottom: 8px;
+}
+.modal-text {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.modal-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 /* Card info list */
