@@ -10,7 +10,8 @@
     "Hajj Jameel Standard 307",
     "Dur Terhab Standard",
     "Hajj Jameel Standard 601",
-    "Hajj Jameel Standard pkg 301"
+    "Hajj Jameel Standard pkg 301",
+    "Dur Al Rawdah Standard"
   ],
   "ranks": {
     "Premium Supreme 200": 1,
@@ -23,6 +24,7 @@
     "Hajj Jameel Standard 307": 8,
     "Dur Terhab Standard": 9,
     "Hajj Jameel Standard 601": 10,
-    "Hajj Jameel Standard pkg 301": 11
+    "Hajj Jameel Standard pkg 301": 11,
+    "Dur Al Rawdah Standard": 12
   }
 }

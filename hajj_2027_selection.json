@@ -20,7 +20,7 @@
       "packageUrl": "https://hajj.nusuk.sa/sp/package/summary/ec180000-2a59-56b2-80b9-08df5938384e",
       "bestSelection": true,
       "taybaPackage": false,
-      "transportIncluded": false,
+      "transportIncluded": true,
       "finalSelection": true,
       "finalSelectionRank": 3
     },
@@ -64,7 +64,7 @@
       "packageUrl": "https://hajj.nusuk.sa/sp/package/summary/001e0000-befd-56b2-532d-08df591d7e88",
       "bestSelection": true,
       "taybaPackage": false,
-      "transportIncluded": false,
+      "transportIncluded": true,
       "finalSelection": true,
       "finalSelectionRank": 6
     },
@@ -108,7 +108,7 @@
       "packageUrl": "https://hajj.nusuk.sa/sp/package/summary/0c1f0000-2a59-56b2-7341-08df58453dda",
       "bestSelection": true,
       "taybaPackage": false,
-      "transportIncluded": false,
+      "transportIncluded": true,
       "finalSelection": true,
       "finalSelectionRank": 11
     },
@@ -130,7 +130,7 @@
       "packageUrl": "https://hajj.nusuk.sa/sp/package/summary/b82a0000-7c25-56b2-5162-08df5855458d",
       "bestSelection": true,
       "taybaPackage": false,
-      "transportIncluded": false,
+      "transportIncluded": true,
       "finalSelection": true,
       "finalSelectionRank": 7
     },
@@ -152,7 +152,7 @@
       "packageUrl": "https://hajj.nusuk.sa/sp/package/summary/001e0000-befd-56b2-76a4-08df593daf13",
       "bestSelection": true,
       "taybaPackage": false,
-      "transportIncluded": false,
+      "transportIncluded": true,
       "finalSelection": true,
       "finalSelectionRank": 8
     },
@@ -166,17 +166,18 @@
       "departureDate": "05/05/2027",
       "returnDate": "26/05/2027",
       "airline": "Emirates",
-      "totalPriceSar": "33 645,19",
+      "totalPriceSar": "33 458,23",
       "priceWithoutFlightSar": "27 207,21",
-      "flightPriceSar": "6 437,98",
+      "flightPriceSar": "6 251,02",
       "startCity": "Madinah",
       "provider": "Dur Hospitality company",
       "packageUrl": "https://hajj.nusuk.sa/sp/package/summary/70190000-befd-56b2-1d3c-08df5d0ada0a",
       "bestSelection": true,
       "taybaPackage": false,
-      "transportIncluded": false,
+      "transportIncluded": true,
       "finalSelection": true,
-      "finalSelectionRank": 4
+      "finalSelectionRank": 4,
+      "transportPrice": 0
     },
     {
       "sheet": "Selection",
@@ -188,17 +189,18 @@
       "departureDate": "07/05/2027",
       "returnDate": "21/05/2027",
       "airline": "Egyptair",
-      "totalPriceSar": "33 723,54",
+      "totalPriceSar": "33 328,78",
       "priceWithoutFlightSar": "26 883,88",
-      "flightPriceSar": "6 839,66",
+      "flightPriceSar": "6 444,90",
       "startCity": "Madinah",
       "provider": "Dur Hospitality company",
       "packageUrl": "https://hajj.nusuk.sa/sp/package/summary/90230000-2a59-56b2-7956-08df5d09f30c",
       "bestSelection": true,
       "taybaPackage": false,
-      "transportIncluded": false,
+      "transportIncluded": true,
       "finalSelection": true,
-      "finalSelectionRank": 5
+      "finalSelectionRank": 5,
+      "transportPrice": 0
     },
     {
       "sheet": "Selection",
@@ -218,7 +220,7 @@
       "packageUrl": "https://hajj.nusuk.sa/sp/package/summary/d8120000-df20-56b2-c2db-08df58f0c781",
       "bestSelection": true,
       "taybaPackage": false,
-      "transportIncluded": false,
+      "transportIncluded": true,
       "finalSelection": true,
       "finalSelectionRank": 1
     },
@@ -240,7 +242,7 @@
       "packageUrl": "https://hajj.nusuk.sa/sp/package/summary/08240000-2a59-56b2-6f53-08df5af6c195",
       "bestSelection": true,
       "taybaPackage": false,
-      "transportIncluded": false,
+      "transportIncluded": true,
       "finalSelection": true,
       "finalSelectionRank": 2
     },
@@ -1277,6 +1279,32 @@
       "transportIncluded": false,
       "finalSelection": false,
       "finalSelectionRank": null
+    },
+    {
+      "sheet": "Selection",
+      "packageName": "Dur Al Rawdah Standard",
+      "makkahHotel": "Rayhan AlMashaer Hotel",
+      "district": "Ajyad (1.4km)",
+      "days": "22",
+      "departureCity": "PARIS",
+      "departureDate": "01/05/2027",
+      "returnDate": "22/05/2027",
+      "airline": "Egyptair",
+      "totalPriceSar": "33 625,40",
+      "priceWithoutFlightSar": "27 180,50",
+      "flightPriceSar": "6 444,90",
+      "startCity": "Madinah",
+      "provider": "Dur Hospitality company",
+      "packageUrl": "https://hajj.nusuk.sa/sp/package/summary/a0190000-2a59-56b2-68c9-08df5b73f5f9",
+      "bestSelection": true,
+      "taybaPackage": false,
+      "transportIncluded": true,
+      "flightDepartureDate": "2027-05-01",
+      "flightReturnDate": "2027-05-22",
+      "transportPrice": 0,
+      "packageUuid": "a0190000-2a59-56b2-68c9-08df5b73f5f9",
+      "finalSelection": true,
+      "finalSelectionRank": 12
     }
   ]
 }
