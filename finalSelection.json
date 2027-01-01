@@ -2,14 +2,27 @@
   "names": [
     "Premium Supreme 200",
     "Ikram AlDyf Premium 201",
+    "Hajj Jameel Standardg 305",
     "Dur Arafah Standard",
     "Dur Al Safa Standard",
-    "Hajj Jameel Standardg 305",
     "Hajj Jameel Standard 304",
+    "Hajj Jameel Standard pkg 302",
+    "Hajj Jameel Standard 307",
     "Dur Terhab Standard",
     "Hajj Jameel Standard 601",
-    "Hajj Jameel Standard pkg 301",
-    "Hajj Jameel Standard pkg 302",
-    "Hajj Jameel Standard 307"
-  ]
+    "Hajj Jameel Standard pkg 301"
+  ],
+  "ranks": {
+    "Premium Supreme 200": 1,
+    "Ikram AlDyf Premium 201": 2,
+    "Hajj Jameel Standardg 305": 3,
+    "Dur Arafah Standard": 4,
+    "Dur Al Safa Standard": 5,
+    "Hajj Jameel Standard 304": 6,
+    "Hajj Jameel Standard pkg 302": 7,
+    "Hajj Jameel Standard 307": 8,
+    "Dur Terhab Standard": 9,
+    "Hajj Jameel Standard 601": 10,
+    "Hajj Jameel Standard pkg 301": 11
+  }
 }

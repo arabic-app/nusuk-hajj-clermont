@@ -66,7 +66,7 @@ const state = {
   finalOnly: false,
   favOnly: false,
   taybaOnly: false,
-  sort: 'price-asc',
+  sort: 'personalized',
   extraOpen: false,
 };
 
@@ -225,6 +225,12 @@ function getFiltered() {
 
   list.sort((a, b) => {
     switch (state.sort) {
+      case 'personalized': {
+        const ra = Number.isFinite(Number(a.finalSelectionRank)) ? Number(a.finalSelectionRank) : Infinity;
+        const rb = Number.isFinite(Number(b.finalSelectionRank)) ? Number(b.finalSelectionRank) : Infinity;
+        if (ra !== rb) return ra - rb;
+        return (parsePrice(a.totalPriceSar) - parsePrice(b.totalPriceSar)) || a.packageName.localeCompare(b.packageName, 'fr');
+      }
       case 'price-asc':
         return (parsePrice(a.totalPriceSar) - parsePrice(b.totalPriceSar)) || a.packageName.localeCompare(b.packageName, 'fr');
       case 'price-desc':
@@ -413,7 +419,7 @@ function resetFilters() {
   if (els.finalOnly) els.finalOnly.checked = false;
   if (els.favOnly) els.favOnly.checked = false;
   if (els.taybaOnly) els.taybaOnly.checked = false;
-  els.sort.value = 'price-asc';
+  els.sort.value = 'personalized';
   updateStateFromInputs();
   syncClearButton();
   render();

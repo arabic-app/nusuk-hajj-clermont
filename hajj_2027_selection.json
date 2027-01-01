@@ -21,7 +21,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": true
+      "finalSelection": true,
+      "finalSelectionRank": 3
     },
     {
       "sheet": "Selection",
@@ -42,7 +43,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": true,
-      "finalSelection": true
+      "finalSelection": true,
+      "finalSelectionRank": 10
     },
     {
       "sheet": "Selection",
@@ -63,7 +65,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": true
+      "finalSelection": true,
+      "finalSelectionRank": 6
     },
     {
       "sheet": "Selection",
@@ -84,7 +87,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection",
@@ -105,7 +109,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": true
+      "finalSelection": true,
+      "finalSelectionRank": 11
     },
     {
       "sheet": "Selection",
@@ -126,7 +131,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": true
+      "finalSelection": true,
+      "finalSelectionRank": 7
     },
     {
       "sheet": "Selection",
@@ -147,7 +153,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": true
+      "finalSelection": true,
+      "finalSelectionRank": 8
     },
     {
       "sheet": "Selection",
@@ -168,7 +175,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": true
+      "finalSelection": true,
+      "finalSelectionRank": 4
     },
     {
       "sheet": "Selection",
@@ -189,7 +197,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": true
+      "finalSelection": true,
+      "finalSelectionRank": 5
     },
     {
       "sheet": "Selection",
@@ -210,7 +219,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": true
+      "finalSelection": true,
+      "finalSelectionRank": 1
     },
     {
       "sheet": "Selection",
@@ -231,7 +241,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": true
+      "finalSelection": true,
+      "finalSelectionRank": 2
     },
     {
       "sheet": "Selection",
@@ -252,7 +263,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection",
@@ -273,7 +285,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection",
@@ -294,7 +307,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection",
@@ -315,7 +329,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection",
@@ -336,7 +351,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection",
@@ -357,7 +373,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection",
@@ -378,7 +395,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Bar_Milan",
@@ -399,7 +417,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Bar_Milan",
@@ -420,7 +439,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Bar_Milan",
@@ -441,7 +461,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": true
+      "finalSelection": true,
+      "finalSelectionRank": 9
     },
     {
       "sheet": "Selection Bar_Milan",
@@ -462,7 +483,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Bar_Milan",
@@ -483,7 +505,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Bar_Milan",
@@ -504,7 +527,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Bar_Milan",
@@ -525,7 +549,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -546,7 +571,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -567,7 +593,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -588,7 +615,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -609,7 +637,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -630,7 +659,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -651,7 +681,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -672,7 +703,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -693,7 +725,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -714,7 +747,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -735,7 +769,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -756,7 +791,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -777,7 +813,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -798,7 +835,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -819,7 +857,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -840,7 +879,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -861,7 +901,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -882,7 +923,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -903,7 +945,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -924,7 +967,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -945,7 +989,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -966,7 +1011,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -987,7 +1033,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -1008,7 +1055,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -1029,7 +1077,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -1050,7 +1099,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -1071,7 +1121,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -1092,7 +1143,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -1113,7 +1165,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -1134,7 +1187,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection Azizia",
@@ -1155,7 +1209,8 @@
       "bestSelection": false,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection",
@@ -1176,7 +1231,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection",
@@ -1197,7 +1253,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     },
     {
       "sheet": "Selection",
@@ -1218,7 +1275,8 @@
       "bestSelection": true,
       "taybaPackage": false,
       "transportIncluded": false,
-      "finalSelection": false
+      "finalSelection": false,
+      "finalSelectionRank": null
     }
   ]
 }
